@@ -13,7 +13,7 @@ document.documentElement.lang = getLang();
 export const VERSION = '1.2.3';
 const APP_URL = 'https://app.hlvsuckhoe.com/', REPO_URL = 'https://github.com/nddzungx/hlv-suc-khoe';
 const PAYPAL = { email: 'ndd.phateco@gmail.com', me: '' }; // me: dán link paypal.me/... nếu có
-const AUTHOR = 'Nguyễn Đức Dũng', EMAIL = 'nddzungx@gmail.com', BANK = { name: 'NGUYEN DUC DUNG', bank: 'BIDV', acc: '3210256468' };
+const AUTHOR = 'Nguyễn Đức Dũng', EMAIL = 'nddzungx@gmail.com', BANK = { name: 'NGUYEN DUC DUNG', bank: 'SHB', acc: '0983041223' };
 const KEY = 'hlvsk.v1';
 let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }

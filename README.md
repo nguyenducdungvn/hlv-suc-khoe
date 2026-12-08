@@ -52,7 +52,7 @@ Mở link trên điện thoại → iPhone: Safari → Chia sẻ → *Thêm vào
 
 ## Ủng hộ
 Nếu thấy hữu ích, bạn có thể mời người phát triển một ly cà phê trong mục **Giới thiệu & ủng hộ** của ứng dụng:
-- Trong nước: VietQR – BIDV · 3210256468 · NGUYEN DUC DUNG
+- Trong nước: VietQR – SHB · 0983041223 · NGUYEN DUC DUNG
 - Nước ngoài: PayPal – ndd.phateco@gmail.com
 
 ## Miễn trừ trách nhiệm

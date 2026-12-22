@@ -50,15 +50,14 @@ Mở link trên điện thoại → iPhone: Safari → Chia sẻ → *Thêm vào
 ## Liên hệ – góp ý
 📧 **nddzungx@gmail.com** · Báo lỗi trên GitHub: https://github.com/nddzungx/hlv-suc-khoe/issues
 
-## Ủng hộ
-Nếu thấy hữu ích, bạn có thể mời người phát triển một ly cà phê trong mục **Giới thiệu & ủng hộ** của ứng dụng:
-- Trong nước: VietQR – SHB · 0983041223 · NGUYEN DUC DUNG
-- Nước ngoài: PayPal – ndd.phateco@gmail.com
+## Chia sẻ
+Nếu thấy hữu ích, hãy gửi https://app.hlvsuckhoe.com/ cho một người bạn quan tâm (nút Chia sẻ nằm trong mục **Giới thiệu & chia sẻ**).
 
 ## Miễn trừ trách nhiệm
 Ứng dụng cung cấp hướng dẫn giáo dục sức khỏe chung, **không thay thế** tư vấn, chẩn đoán hay điều trị của bác sĩ. Hãy hỏi ý kiến bác sĩ trước khi tập luyện nếu bạn có bệnh lý, đang mang thai/sau sinh hoặc dưới 18 tuổi. Xem đầy đủ trong ứng dụng.
 
 ## Phiên bản
+- **1.2.4** (22/12/2026): bỏ phần mời cà phê và thông tin tài khoản, thay bằng lời mời chia sẻ ứng dụng cho một người bạn quan tâm.
 - **1.2.3** (22/11/2026): mục 10 "Cài lên điện thoại" thành hướng dẫn chi tiết (iPhone, Android, Samsung, máy tính, Zalo/Facebook, lưu ý dữ liệu trên iPhone), nút "📲 Cài lên điện thoại" trong Cài đặt, mở thẳng bằng `app.hlvsuckhoe.com/#cai-dat`. Tệp mới `js/install-guide.js`.
 - **1.2.2** (21/11/2026): ứng dụng chạy tại **app.hlvsuckhoe.com**; trang chủ hlvsuckhoe.com.
 - **1.2.0** (21/11/2026): logo mới; song ngữ Việt – Anh; đơn vị lb/in; số cấp cứu theo nước (Việt Nam: 113, 115 vẫn dùng trong giai đoạn chuyển tiếp); ủng hộ qua PayPal cho người ở nước ngoài.

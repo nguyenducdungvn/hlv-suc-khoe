@@ -10,10 +10,9 @@ import * as DATA from './data.js';
 if (isEN()) applyEN(DATA);
 document.documentElement.lang = getLang();
 
-export const VERSION = '1.2.3';
+export const VERSION = '1.2.4';
 const APP_URL = 'https://app.hlvsuckhoe.com/', REPO_URL = 'https://github.com/nddzungx/hlv-suc-khoe';
-const PAYPAL = { email: 'ndd.phateco@gmail.com', me: '' }; // me: dán link paypal.me/... nếu có
-const AUTHOR = 'Nguyễn Đức Dũng', EMAIL = 'nddzungx@gmail.com', BANK = { name: 'NGUYEN DUC DUNG', bank: 'SHB', acc: '0983041223' };
+const AUTHOR = 'Nguyễn Đức Dũng', EMAIL = 'nddzungx@gmail.com';
 const KEY = 'hlvsk.v1';
 let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
@@ -535,7 +534,7 @@ function renderPage(pg) {
   }
   if (pg.type === 'photos') return top('Ảnh tiến độ') + photosPage();
   if (pg.type === 'guide') return top('Hướng dẫn sử dụng') + guidePage();
-  if (pg.type === 'about') return top('Giới thiệu & ủng hộ') + aboutPage();
+  if (pg.type === 'about') return top('Giới thiệu & chia sẻ') + aboutPage();
   return top('') + '<div class="empty">Không tìm thấy trang.</div>';
 }
 
@@ -587,21 +586,12 @@ function guidePage() {
   + sec('👨‍👩‍👧', '9. Gia đình, sao lưu, cài đặt', ['Chạm biểu tượng hồ sơ → <b>+ Thêm thành viên</b> (từ 12 tuổi). Chạm tên để chuyển hồ sơ.', '<b>Sao lưu</b> mỗi tháng: tạo tệp .json (có thể kèm ảnh) – lưu vào Google Drive/Zalo của bạn. Đổi máy thì <b>Khôi phục</b> từ tệp này.', 'Bật/tắt giọng đọc và âm báo trong phần Cài đặt.'])
   + (window.HLVInstall ? `<div class="card md" id="cai-dat"><h3>📱 ${T('10. Cài lên điện thoại')}</h3>${HLVInstall.html()}</div>` : sec('📱', '10. Cài lên điện thoại', ['Địa chỉ ứng dụng: <b>' + APP_URL + '</b>', '<b>iPhone</b>: mở link bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.', '<b>Android</b>: mở bằng Chrome → <b>Cài đặt ứng dụng</b> (hoặc menu ⋮ → Thêm vào màn hình chính).', 'Lần đầu cần mạng; sau đó dùng được cả khi không có mạng.']))
   + sec('❓', 'Câu hỏi thường gặp', ['<b>Vì sao chỉ tập 10 phút?</b> Giai đoạn đầu ưu tiên tạo thói quen. Làm đều 2 tuần, HLV sẽ mời bạn lên cấp.', '<b>Cân nặng không giảm?</b> Cân dao động do nước; xem xu hướng theo tuần, kiểm tra đồ uống có đường, bia rượu, lượng cơm.', '<b>Mất dữ liệu khi xóa app?</b> Có – hãy sao lưu định kỳ.', '<b>Góp ý, báo lỗi?</b> Gửi email ' + EMAIL + '.'])
-  + `<button class="btn line block" data-a="about">ℹ️ Giới thiệu, bản quyền & ủng hộ</button>`;
+  + `<button class="btn line block" data-a="about">ℹ️ Giới thiệu, bản quyền & chia sẻ</button>`;
 }
 function aboutPage() {
   return `<div class="card c"><img src="img/logo.svg" alt="HLV Sức Khỏe" style="width:84px;height:84px;border-radius:20px"><h3 style="justify-content:center;font-size:19px">HLV Sức Khỏe</h3><div class="small muted">Phiên bản ${VERSION} · Huấn luyện viên sức khỏe cá nhân cho người Việt</div></div>
   <div class="card"><h3>🙏 Cảm ơn bạn đã sử dụng</h3><p class="small" style="margin:0">Ứng dụng được làm ra với mong muốn ai cũng có thể bắt đầu sống khỏe từ những bước nhỏ nhất – miễn phí, không quảng cáo, không thu thập dữ liệu. Cảm ơn bạn đã tin dùng và kiên trì cùng HLV!</p></div>
-  <div class="card c"><h3 style="justify-content:center">☕ Mời người phát triển một ly cà phê</h3><p class="small muted" style="margin:0 0 8px">Nếu bạn thấy ứng dụng hữu ích và muốn ủng hộ người phát triển duy trì, cải tiến, bạn có thể chuyển khoản tùy tâm qua mã VietQR dưới đây. Mọi sự ủng hộ đều là động lực rất lớn. Xin chân thành cảm ơn!</p>
-    <img src="img/qr_ung_ho.png" alt="Mã VietQR ủng hộ" style="width:min(240px,70%);border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px">
-    <div class="small" style="margin-top:6px"><b>${BANK.name}</b><br>${BANK.bank} · <b>${BANK.acc}</b></div>
-    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm line" data-a="copy" data-v="${BANK.acc}">📋 Chép số tài khoản</button></div>
-    <p class="tiny muted" style="margin:8px 0 0">Mở ứng dụng ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR). Ủng hộ là hoàn toàn tự nguyện; ứng dụng vẫn miễn phí đầy đủ tính năng.</p>
-    <hr class="sep"><h3 style="justify-content:center">🌏 Ủng hộ từ nước ngoài qua PayPal</h3>
-    <p class="small muted" style="margin:0 0 8px">Mở PayPal → <b>Gửi tiền</b> → nhập email bên dưới → chọn số tiền và đơn vị tiền tệ của bạn.</p>
-    <div class="small"><b class="nt">${PAYPAL.email}</b></div>
-    <div class="row" style="justify-content:center;margin-top:8px;flex-wrap:wrap"><a class="btn sm" style="background:#003087" href="${PAYPAL.me || 'https://www.paypal.com/myaccount/transfer/homepage/pay'}" target="_blank" rel="noopener">🅿️ Mở PayPal</a><button class="btn sm line" data-a="copy" data-v="${PAYPAL.email}">📋 Chép email PayPal</button></div></div>
-  <div class="card"><h3>🔗 Chia sẻ ứng dụng</h3><p class="small" style="margin:0 0 8px">Gửi link này cho người thân, bạn bè để cùng sống khỏe:<br><b style="word-break:break-all">${APP_URL}</b></p>
+  <div class="card"><h3>🔗 Chia sẻ cho một người bạn quan tâm</h3><p class="small" style="margin:0 0 8px">Ứng dụng miễn phí. Nếu bạn thấy hữu ích, hãy gửi link này cho một người bạn cũng đang muốn sống khỏe:<br><b style="word-break:break-all">${APP_URL}</b></p>
     <div class="row wrap"><button class="btn sm ghost" data-a="shareApp">📤 Chia sẻ</button><button class="btn sm line" data-a="copy" data-v="${APP_URL}">📋 Chép link</button><a class="btn sm line" href="${REPO_URL}" target="_blank" rel="noopener">🐙 Trang GitHub</a></div></div>
   <div class="card"><h3>✉️ Liên hệ, góp ý</h3><p class="small" style="margin:0 0 8px">Mọi góp ý, báo lỗi, đề xuất tính năng xin gửi về: <b>${EMAIL}</b></p><div class="row"><a class="btn sm ghost" href="mailto:${EMAIL}?subject=${encodeURIComponent('Góp ý HLV Sức Khỏe v' + VERSION)}">✉️ Gửi email</a><button class="btn sm line" data-a="copy" data-v="${EMAIL}">📋 Chép địa chỉ</button></div></div>
   <div class="card md"><h3>⚖️ Miễn trừ trách nhiệm</h3><ol class="small" style="padding-left:18px;margin:4px 0">
@@ -631,7 +621,7 @@ function renderSheet() {
     <div class="check ${S.settings.sound ? 'on' : ''}" data-a="setting" data-v="sound"><span class="box">✓</span><span class="txt" style="text-decoration:none;color:inherit">🔔 Âm báo đếm giờ</span></div>
     <hr class="sep"><h3 style="margin:0 0 6px">💾 Dữ liệu</h3><p class="tiny muted" style="margin:0 0 8px">Dữ liệu chỉ nằm trên máy này. Hãy sao lưu định kỳ (mỗi tháng) để không mất khi đổi máy hoặc xóa ứng dụng.</p>
     <div class="fab-row"><button class="btn line sp" data-a="export">⬇️ Sao lưu</button><button class="btn line sp" data-a="exportPh">⬇️ Sao lưu kèm ảnh</button></div><button class="btn line block" style="margin-top:8px" data-a="import">⬆️ Khôi phục từ tệp</button>
-    <hr class="sep"><div class="fab-row"><button class="btn ghost sp" data-a="guide">📖 Hướng dẫn</button><button class="btn ghost sp" data-install-guide>📲 Cài lên điện thoại</button><button class="btn ghost sp" data-a="about">☕ Giới thiệu & ủng hộ</button></div>
+    <hr class="sep"><div class="fab-row"><button class="btn ghost sp" data-a="guide">📖 Hướng dẫn</button><button class="btn ghost sp" data-install-guide>📲 Cài lên điện thoại</button><button class="btn ghost sp" data-a="about">ℹ️ Giới thiệu & chia sẻ</button></div>
     <button class="btn line block" style="margin-top:8px;color:var(--bad)" data-a="delProfile">🗑️ Xóa hồ sơ "${esc(p.name)}"</button>
     <p class="tiny muted c" style="margin:12px 0 0">HLV Sức Khỏe v${VERSION} · © 2026 ${AUTHOR} · ${EMAIL}<br>Hướng dẫn mang tính tham khảo, không thay thế tư vấn y khoa.</p>`;
   }
